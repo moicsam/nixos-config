@@ -203,7 +203,7 @@
     # On laisse niri-flake désactivé sur config.kdl lui-même,
     # mais on récupère son contenu généré pour l'écrire ailleurs.
     xdg.configFile.niri-config.enable = lib.mkForce false;
-    xdg.configFile."niri/config-base.kdl".text = config.programs.niri.finalConfig;
+    xdg.configFile."niri/config-base.kdl".source = config.programs.niri.finalConfigFile;
 
       home.activation.niriConfigInclude = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       mkdir -p "${config.xdg.configHome}/niri"

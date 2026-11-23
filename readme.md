@@ -49,4 +49,23 @@ nix flake check                            # vérifier
 nixos-rebuild build --flake .#<host>       # construire sans appliquer
 sudo nixos-rebuild switch --flake .#<host> # appliquer (NixOS + HM)
 nixos-rebuild build-vm --flake .#<host>    # tester en VM
+
+# appliquer la config sur un serveur distant
+nixos-rebuild switch \
+  --flake .#ficus \
+  --target-host sam@ficus \
+  --build-host sam@ficus \
+  --elevate=sudo \
+  --ask-elevate-password
 ```
+
+## Backup
+
+méthode 3 2 1
+- 3 copie des données (originale + 2 copie)
+- 2 support différent (ex: disque interne + ssd extern)
+- 1 copie hors site (dans un lieu physiquement différent)
+
+j'utilise [plakar](https://www.plakar.io/) pour faire les backup.  
+1 backup de mon pc sur le serveur et sur un disque dur externe via serveur
+1 backup du serveur sur disque dur externe

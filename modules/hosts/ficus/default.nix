@@ -13,6 +13,7 @@
       radicale
       packages
       backup
+      immich
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";

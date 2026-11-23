@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.nixos.packages = { pkgs, ... }: {
@@ -21,6 +21,7 @@
       tmux
       gdb
       apacheHttpd
+      inputs.agenix.packages.x86_64-linux.default
     ];
   };
 }
