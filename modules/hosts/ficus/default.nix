@@ -15,11 +15,13 @@
       backup
       immich
       auto-upgrade
+      nix-gc
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";
 
     boot.loader.systemd-boot.enable = true;
+    boot.loader.systemd-boot.configurationLimit = 10;
     boot.kernelPackages = pkgs.linuxPackages;
 
 
