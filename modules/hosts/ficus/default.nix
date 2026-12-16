@@ -14,7 +14,7 @@
       packages
       backup
       immich
-      # auto-upgrade
+      auto-upgrade
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";
