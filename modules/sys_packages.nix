@@ -15,7 +15,8 @@
       wget
       docker-buildx
       neovim
-      duc
+      dua
+      duf
       wireguard-tools
       netcat
       tmux
