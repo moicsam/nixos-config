@@ -14,8 +14,7 @@
       packages
       backup
       immich
-      cryptpad
-      auto-upgrade
+      # auto-upgrade
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";
