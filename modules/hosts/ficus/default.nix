@@ -1,24 +1,27 @@
 { config, inputs, ... }:
 
 {
-  flake.nixosConfigurations.ficus = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.ficus = inputs.nixpkgs-stable.lib.nixosSystem {
     modules = [ config.flake.modules.nixos.host-ficus ];
   };
 
   flake.modules.nixos.host-ficus = { lib, pkgs, ... }: {
     imports = with config.flake.modules.nixos; [
-      base
+      base-stable
       ssh
       tailscale
       radicale
       packages
       backup
       immich
+      cryptpad
+      auto-upgrade
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";
+
     boot.loader.systemd-boot.enable = true;
-    boot.kernelPackages = pkgs.linuxPackages_latest;
+    boot.kernelPackages = pkgs.linuxPackages;
 
 
     system.stateVersion = lib.mkDefault "26.05";

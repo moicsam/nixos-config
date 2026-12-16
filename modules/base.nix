@@ -1,9 +1,8 @@
 { inputs, ... }:
-
-{
-  flake.modules.nixos.base = {lib, ...}: {
+let
+  mkBase = hmModule: { lib, ... }: {
     imports = [
-      inputs.home-manager.nixosModules.home-manager
+      hmModule
       inputs.agenix.nixosModules.default
     ];
 
@@ -24,4 +23,8 @@
       extraSpecialArgs = { inherit inputs; };
     };
   };
+in
+{
+  flake.modules.nixos.base = mkBase inputs.home-manager.nixosModules.home-manager;
+  flake.modules.nixos.base-stable = mkBase inputs.home-manager-stable.nixosModules.home-manager;
 }
