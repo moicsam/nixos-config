@@ -16,6 +16,8 @@
       immich
       auto-upgrade
       nix-gc
+      caddy
+      cryptpad
     ] ++ [ ./_hardware.nix ];
 
     networking.hostName = "ficus";
