@@ -6,7 +6,7 @@
       tidal-hifi
       logseq
       signal-desktop
-      inputs.vibe.packages.${system}.default
+      inputs.antigravity-nix.packages.x86_64-linux.google-antigravity-cli
       ghidra
       brave
       bruno
