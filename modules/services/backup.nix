@@ -42,6 +42,14 @@
             /var/lib/immich
             # -ignore-file $${immichExcludes} \
 
+        # --- CryptPad ---
+        # DynamicUser + StateDirectory place les données dans /var/lib/private/cryptpad
+        # et Plakar ne suit pas les symlinks : on résout le chemin réel.
+        cryptpadDir="$(${pkgs.coreutils}/bin/realpath /var/lib/cryptpad 2>/dev/null || true)"
+        if [ -n "$cryptpadDir" ] && [ -d "$cryptpadDir" ]; then
+          ${plakar} at ${kloset} backup -tag "daily-backup" "$cryptpadDir"
+        fi
+
         # Supp les dossier trop vieux
         ${plakar} at ${kloset} rm -before 1y -tag daily-backup
         ${plakar} at ${kloset} maintenance
@@ -54,8 +62,7 @@
 
       systemd.services.plakar-backup = {
         description = "Backup quotidien via Plakar";
-        after = [ "radicale.service" "postgresql.service" ];
-        serviceConfig = {
+        after = [ "radicale.service" "postgresql.service" "cryptpad.service" ];        serviceConfig = {
           Type = "oneshot";
           # force systemd à définir $HOME=/root
           User = "root";
